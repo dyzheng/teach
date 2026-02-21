@@ -1,0 +1,74 @@
+<view class="container" wx:if="{{problem}}">
+  <!-- 题目信息 -->
+  <view class="card">
+    <view class="problem-header">
+      <text class="tag tag-{{problem.category}}">{{problem.category}}</text>
+      <text class="tag">{{problem.level === 'junior' ? '初中' : '高中'}}</text>
+      <text class="difficulty-stars">
+        <text wx:for="{{problem.difficulty}}" wx:key="*this">★</text>
+      </text>
+    </view>
+    <view class="problem-title">{{problem.title}}</view>
+    <view class="problem-content">{{problem.content}}</view>
+    <image wx:for="{{problem.images}}" wx:key="*this" src="{{item}}" mode="widthFix" class="problem-image" />
+  </view>
+
+  <!-- 答题区 -->
+  <view class="card" wx:if="{{!submitted}}">
+    <!-- 选择题 -->
+    <view wx:if="{{problem.type === 'choice'}}">
+      <view
+        wx:for="{{problem.choices}}" wx:key="*this"
+        class="choice-item {{answer === item ? 'choice-selected' : ''}}"
+        data-choice="{{item}}" bindtap="onChoiceSelect"
+      >
+        <text class="choice-label">{{['A','B','C','D'][index]}}</text>
+        <text>{{item}}</text>
+      </view>
+    </view>
+    <!-- 填空/证明题 -->
+    <view wx:else>
+      <textarea
+        class="answer-input"
+        placeholder="{{problem.type === 'proof' ? '输入你的证明思路...' : '输入答案...'}}"
+        value="{{answer}}"
+        bindinput="onAnswerInput"
+        auto-height
+      />
+    </view>
+    <view class="btn-primary submit-btn" bindtap="onSubmit">提交答案</view>
+  </view>
+
+  <!-- 提交结果 -->
+  <view class="card result-card" wx:if="{{submitted}}">
+    <view wx:if="{{isCorrect === true}}" class="result-correct">回答正确</view>
+    <view wx:elif="{{isCorrect === false}}" class="result-wrong">回答错误</view>
+    <view wx:else class="result-proof">已提交，请对照答案自行检查</view>
+  </view>
+
+  <!-- 答案与解析 -->
+  <view class="card" wx:if="{{submitted}}">
+    <view class="section-title" bindtap="toggleAnswer">
+      标准答案 <text class="toggle">{{showAnswer ? '收起' : '展开'}}</text>
+    </view>
+    <view wx:if="{{showAnswer}}" class="answer-content">{{problem.answer}}</view>
+  </view>
+
+  <!-- AI 解析 -->
+  <view class="card">
+    <view class="btn-primary ai-btn" bindtap="requestAiAnalysis" wx:if="{{!aiAnalysis && !aiLoading}}">
+      AI 智能解析
+    </view>
+    <view wx:if="{{aiLoading}}" class="ai-loading">AI 正在分析中...</view>
+    <view wx:if="{{aiAnalysis}}" class="ai-analysis">
+      <view class="section-title">AI 解析</view>
+      <view class="ai-content">{{aiAnalysis}}</view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <view class="action-btn" bindtap="goToChat">AI 对话</view>
+    <view class="action-btn" bindtap="goToDiscussion">讨论区</view>
+  </view>
+</view>
