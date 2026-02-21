@@ -26,6 +26,8 @@ app.use('/api/submissions', require('./routes/submission'));
 app.use('/api/posts', require('./routes/post'));
 app.use('/api/ai', require('./routes/ai'));
 app.use('/api/import', require('./routes/import'));
+app.use('/api/chat', require('./routes/chat'));
+app.use('/api/latex', require('./routes/latex'));
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
