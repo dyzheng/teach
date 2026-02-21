@@ -1,0 +1,9 @@
+<view class="latex-container">
+  <block wx:for="{{nodes}}" wx:key="index">
+    <text wx:if="{{item.type === 'text'}}">{{item.content}}</text>
+    <view wx:elif="{{item.type === 'latex' && item.svgUrl}}" class="{{item.block ? 'latex-block' : 'latex-inline'}}">
+      <image src="{{item.svgUrl}}" mode="widthFix" class="latex-image" />
+    </view>
+    <text wx:elif="{{item.type === 'latex'}}" class="latex-fallback">{{item.fallback || item.content}}</text>
+  </block>
+</view>
