@@ -1,0 +1,6 @@
+.problem-card { padding: 24rpx; }
+.problem-title { font-size: 30rpx; font-weight: 500; margin-bottom: 12rpx; line-height: 1.5; }
+.solved-correct { color: #52c41a; }
+.solved-wrong { color: #ff4d4f; }
+.problem-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8rpx; }
+.problem-source { font-size: 22rpx; color: #999; margin-top: 8rpx; }

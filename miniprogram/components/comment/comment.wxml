@@ -1,0 +1,13 @@
+<view class="comment-section">
+  <view wx:for="{{comments}}" wx:key="_id" class="comment-item">
+    <view class="comment-header">
+      <image class="avatar-tiny" src="{{item.authorId.avatar || '/assets/default-avatar.png'}}" />
+      <text class="comment-author">{{item.authorId.nickname}}</text>
+    </view>
+    <view class="comment-content">{{item.content}}</view>
+  </view>
+  <view class="comment-input-bar">
+    <input class="comment-input" placeholder="写评论..." value="{{inputText}}" bindinput="onInput" confirm-type="send" bindconfirm="submit" />
+    <view class="comment-send" bindtap="submit">发送</view>
+  </view>
+</view>

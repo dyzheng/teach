@@ -1,0 +1,13 @@
+<view class="card problem-card" bindtap="onTap">
+  <view class="problem-title">
+    <text class="{{problem.solved ? (problem.correct ? 'solved-correct' : 'solved-wrong') : ''}}">{{problem.title}}</text>
+  </view>
+  <view class="problem-meta">
+    <text class="tag tag-{{problem.category}}">{{problem.category}}</text>
+    <text class="tag">{{problem.level === 'junior' ? '初中' : '高中'}}</text>
+    <text class="difficulty-stars">
+      <text wx:for="{{problem.difficulty}}" wx:for-item="s" wx:key="*this">★</text>
+    </text>
+  </view>
+  <view wx:if="{{problem.source}}" class="problem-source">{{problem.source}}</view>
+</view>
