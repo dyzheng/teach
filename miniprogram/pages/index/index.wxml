@@ -1,0 +1,50 @@
+<view class="container">
+  <!-- 分类筛选 -->
+  <scroll-view scroll-x class="filter-bar">
+    <view
+      wx:for="{{categories}}" wx:key="key"
+      class="filter-item {{selectedCategory === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}" bindtap="onCategoryTap"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <!-- 级别筛选 -->
+  <view class="filter-row">
+    <view
+      wx:for="{{levels}}" wx:key="key"
+      class="filter-chip {{selectedLevel === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}" bindtap="onLevelTap"
+    >{{item.label}}</view>
+
+    <view class="difficulty-filter">
+      <view
+        wx:for="{{[1,2,3,4,5]}}" wx:key="*this"
+        class="star {{selectedDifficulty >= item ? 'star-active' : ''}}"
+        data-val="{{item}}" bindtap="onDifficultyTap"
+      >★</view>
+    </view>
+  </view>
+
+  <!-- 题目列表 -->
+  <view class="problem-list">
+    <view
+      wx:for="{{problems}}" wx:key="_id"
+      class="card problem-card" data-id="{{item._id}}" bindtap="goToProblem"
+    >
+      <view class="problem-title">
+        <text class="{{item.solved ? (item.correct ? 'solved-correct' : 'solved-wrong') : ''}}">{{item.title}}</text>
+      </view>
+      <view class="problem-meta">
+        <text class="tag tag-{{item.category}}">{{item.category}}</text>
+        <text class="tag">{{item.level === 'junior' ? '初中' : '高中'}}</text>
+        <text class="difficulty-stars">
+          <text wx:for="{{item.difficulty}}" wx:for-item="s" wx:key="*this">★</text>
+        </text>
+      </view>
+      <view wx:if="{{item.source}}" class="problem-source">{{item.source}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <view wx:if="{{!loading && problems.length === 0}}" class="empty">暂无题目</view>
+</view>

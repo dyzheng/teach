@@ -1,0 +1,89 @@
+.filter-bar {
+  white-space: nowrap;
+  padding: 16rpx 0;
+}
+
+.filter-item {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 32rpx;
+  background: #fff;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.filter-item.active {
+  background: #1890ff;
+  color: #fff;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.filter-chip {
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.filter-chip.active {
+  background: #1890ff;
+  color: #fff;
+}
+
+.difficulty-filter {
+  margin-left: auto;
+  display: flex;
+}
+
+.star {
+  font-size: 32rpx;
+  color: #ddd;
+  padding: 0 4rpx;
+}
+
+.star-active {
+  color: #faad14;
+}
+
+.problem-card {
+  padding: 24rpx;
+}
+
+.problem-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.solved-correct { color: #52c41a; }
+.solved-wrong { color: #ff4d4f; }
+
+.problem-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.problem-source {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.loading, .empty {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+  font-size: 26rpx;
+}
