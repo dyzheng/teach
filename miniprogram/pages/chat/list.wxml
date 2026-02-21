@@ -1,0 +1,10 @@
+<view class="container">
+  <view wx:for="{{sessions}}" wx:key="_id" class="card session-card" data-id="{{item._id}}" bindtap="goToChat">
+    <view class="session-title">{{item.problemId ? '题目讨论' : '自由问答'}}</view>
+    <view class="session-preview">{{item.messages[item.messages.length - 1].content}}</view>
+    <view class="session-time">{{item.updatedAt}}</view>
+  </view>
+
+  <view wx:if="{{sessions.length === 0}}" class="empty">暂无对话记录</view>
+  <view class="fab" bindtap="newChat">+</view>
+</view>

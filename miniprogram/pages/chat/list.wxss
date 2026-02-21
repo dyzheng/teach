@@ -1,0 +1,15 @@
+.session-card { padding: 24rpx; }
+.session-title { font-size: 30rpx; font-weight: 500; margin-bottom: 8rpx; }
+.session-preview {
+  font-size: 26rpx; color: #666;
+  overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.session-time { font-size: 22rpx; color: #999; margin-top: 8rpx; }
+.fab {
+  position: fixed; right: 40rpx; bottom: 200rpx;
+  width: 96rpx; height: 96rpx; line-height: 96rpx;
+  text-align: center; background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff; font-size: 48rpx; border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.4);
+}
