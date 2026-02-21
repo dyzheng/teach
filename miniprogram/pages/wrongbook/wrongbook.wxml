@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab {{tab === 'wrong' ? 'tab-active' : ''}}" data-tab="wrong" bindtap="onTabTap">错题本</view>
+    <view class="tab {{tab === 'history' ? 'tab-active' : ''}}" data-tab="history" bindtap="onTabTap">做题记录</view>
+  </view>
+
+  <!-- 错题本 -->
+  <view wx:if="{{tab === 'wrong'}}">
+    <scroll-view scroll-x class="filter-bar">
+      <view
+        wx:for="{{categories}}" wx:key="key"
+        class="filter-item {{selectedCategory === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}" bindtap="onCategoryTap"
+      >{{item.label}}</view>
+    </scroll-view>
+
+    <block wx:for="{{wrongBook}}" wx:for-index="cat" wx:for-item="items" wx:key="cat">
+      <view class="category-header">{{cat}}</view>
+      <view wx:for="{{items}}" wx:key="_id" class="card problem-card" data-id="{{item.problemId._id}}" bindtap="goToProblem">
+        <view class="problem-title">{{item.problemId.title}}</view>
+        <view class="problem-meta">
+          <text class="difficulty-stars">
+            <text wx:for="{{item.problemId.difficulty}}" wx:for-item="s" wx:key="*this">★</text>
+          </text>
+          <text class="wrong-date">{{item.createdAt}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 做题记录 -->
+  <view wx:if="{{tab === 'history'}}">
+    <view wx:for="{{history}}" wx:key="_id" class="card problem-card" data-id="{{item.problemId._id}}" bindtap="goToProblem">
+      <view class="problem-title">{{item.problemId.title}}</view>
+      <view class="problem-meta">
+        <text class="{{item.isCorrect ? 'result-correct' : 'result-wrong'}}">{{item.isCorrect ? '正确' : item.isCorrect === false ? '错误' : '待检查'}}</text>
+        <text class="history-time">用时 {{item.timeSpent}}s</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'wrong' && Object.keys(wrongBook).length === 0}}" class="empty">暂无错题</view>
+  <view wx:if="{{tab === 'history' && history.length === 0}}" class="empty">暂无记录</view>
+</view>

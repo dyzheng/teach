@@ -1,0 +1,81 @@
+.tab-bar {
+  display: flex;
+  background: #fff;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.tab-active {
+  color: #1890ff;
+  font-weight: 600;
+  border-bottom: 4rpx solid #1890ff;
+}
+
+.filter-bar {
+  white-space: nowrap;
+  padding: 16rpx 0;
+}
+
+.filter-item {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 32rpx;
+  background: #fff;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.filter-item.active {
+  background: #1890ff;
+  color: #fff;
+}
+
+.category-header {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #666;
+  padding: 16rpx 0 8rpx;
+}
+
+.problem-card {
+  padding: 24rpx;
+}
+
+.problem-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.problem-meta {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.result-correct { color: #52c41a; font-size: 26rpx; }
+.result-wrong { color: #ff4d4f; font-size: 26rpx; }
+
+.wrong-date, .history-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-left: auto;
+}
+
+.empty {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+  font-size: 26rpx;
+}
