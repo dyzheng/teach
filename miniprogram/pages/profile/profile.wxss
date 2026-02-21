@@ -1,0 +1,75 @@
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 24rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.nickname {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.grade {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stats-card {
+  display: flex;
+  justify-content: space-around;
+  padding: 32rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1890ff;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.weak-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag-weak {
+  background: #fff1f0;
+  color: #ff4d4f;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  margin-bottom: 4rpx;
+}
+
+.menu-arrow {
+  color: #ccc;
+  font-size: 36rpx;
+}

@@ -1,0 +1,50 @@
+<view class="container" wx:if="{{user}}">
+  <!-- 用户信息 -->
+  <view class="card user-card">
+    <image class="avatar" src="{{user.avatar || '/assets/default-avatar.png'}}" />
+    <view class="user-info">
+      <view class="nickname">{{user.nickname}}</view>
+      <view class="grade">{{user.grade || '未设置年级'}}</view>
+    </view>
+  </view>
+
+  <!-- 刷题统计 -->
+  <view class="card stats-card">
+    <view class="stat-item">
+      <view class="stat-num">{{stats.totalSolved || 0}}</view>
+      <view class="stat-label">已解题</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.streak || 0}}</view>
+      <view class="stat-label">连续天数</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.weakPoints.length || 0}}</view>
+      <view class="stat-label">薄弱点</view>
+    </view>
+  </view>
+
+  <!-- 薄弱知识点 -->
+  <view class="card" wx:if="{{stats.weakPoints && stats.weakPoints.length > 0}}">
+    <view class="section-title">薄弱知识点</view>
+    <view class="weak-tags">
+      <text wx:for="{{stats.weakPoints}}" wx:key="*this" class="tag tag-weak">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="menu-list">
+    <view class="card menu-item" bindtap="goToWrongBook">
+      <text>错题本</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="card menu-item" bindtap="goToHistory">
+      <text>做题记录</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="card menu-item" bindtap="analyzeWeakPoints">
+      <text>AI 薄弱点分析</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+</view>
