@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/problem/problem",
+    "pages/forum/forum",
+    "pages/post/post",
+    "pages/post/create",
+    "pages/chat/list",
+    "pages/chat/chat",
+    "pages/profile/profile",
+    "pages/wrongbook/wrongbook"
+  ],
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#1890ff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "刷题", "iconPath": "assets/tab-home.png", "selectedIconPath": "assets/tab-home-active.png" },
+      { "pagePath": "pages/forum/forum", "text": "论坛", "iconPath": "assets/tab-forum.png", "selectedIconPath": "assets/tab-forum-active.png" },
+      { "pagePath": "pages/chat/list", "text": "AI助手", "iconPath": "assets/tab-ai.png", "selectedIconPath": "assets/tab-ai-active.png" },
+      { "pagePath": "pages/profile/profile", "text": "我的", "iconPath": "assets/tab-profile.png", "selectedIconPath": "assets/tab-profile-active.png" }
+    ]
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "数竞刷题",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "sitemapLocation": "sitemap.json"
+}
