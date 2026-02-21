@@ -1,0 +1,59 @@
+.type-selector {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-chip {
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+  background: #f5f5f5;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.filter-chip.active {
+  background: #1890ff;
+  color: #fff;
+}
+
+.title-input {
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #e8e8e8;
+  margin-bottom: 16rpx;
+}
+
+.content-input {
+  width: 100%;
+  min-height: 300rpx;
+  font-size: 28rpx;
+  line-height: 1.8;
+  box-sizing: border-box;
+}
+
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.preview-image {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 8rpx;
+}
+
+.add-image {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64rpx;
+  color: #ddd;
+}

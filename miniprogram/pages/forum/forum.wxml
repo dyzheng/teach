@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="filter-row">
+    <view
+      wx:for="{{tabs}}" wx:key="key"
+      class="filter-chip {{selectedTab === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}" bindtap="onTabTap"
+    >{{item.label}}</view>
+    <view class="sort-area">
+      <view
+        wx:for="{{sortOptions}}" wx:key="key"
+        class="sort-btn {{selectedSort === item.key ? 'sort-active' : ''}}"
+        data-key="{{item.key}}" bindtap="onSortTap"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view wx:for="{{posts}}" wx:key="_id" class="card post-card" data-id="{{item._id}}" bindtap="goToPost">
+    <view class="post-title">{{item.title}}</view>
+    <view class="post-meta">
+      <image class="avatar-small" src="{{item.authorId.avatar || '/assets/default-avatar.png'}}" />
+      <text class="post-author">{{item.authorId.nickname}}</text>
+      <text class="post-stats">{{item.likes}} 赞 · {{item.comments.length}} 评论</text>
+    </view>
+    <view class="post-preview">{{item.content}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <view wx:if="{{!loading && posts.length === 0}}" class="empty">暂无帖子</view>
+
+  <view class="fab" bindtap="goToCreate">+</view>
+</view>

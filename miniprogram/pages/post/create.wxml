@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card">
+    <view class="type-selector" wx:if="{{!problemId}}">
+      <view class="filter-chip {{type === 'discussion' ? 'active' : ''}}" data-type="discussion" bindtap="onTypeTap">讨论</view>
+      <view class="filter-chip {{type === 'solution' ? 'active' : ''}}" data-type="solution" bindtap="onTypeTap">题解</view>
+    </view>
+
+    <input class="title-input" placeholder="标题" value="{{title}}" bindinput="onTitleInput" />
+    <textarea class="content-input" placeholder="写下你的想法... (支持 LaTeX 公式)" value="{{content}}" bindinput="onContentInput" auto-height />
+
+    <view class="image-grid">
+      <image wx:for="{{images}}" wx:key="*this" src="{{item}}" class="preview-image" data-idx="{{index}}" bindlongpress="removeImage" />
+      <view wx:if="{{images.length < 9}}" class="add-image" bindtap="chooseImage">+</view>
+    </view>
+  </view>
+
+  <view class="btn-primary" bindtap="submit">发布</view>
+</view>
